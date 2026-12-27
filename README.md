@@ -118,13 +118,13 @@ npm run dev
 
 Ensure root **`.env.local`** defines at least `VITE_CONVEX_URL` (and usually `VITE_PAIRING_ORIGIN` when testing phones on the LAN).
 
-**LAN / hostname dev:** When HTTPS is on (often implied by `VITE_PAIRING_ORIGIN` starting with `https://`), open the **https** URL Vite prints (e.g. `https://fiwe-gsg3:3000`), not `http://`. Add every hostname and LAN IP you use to **`VITE_DEV_SSL_DOMAINS`** so the dev certificate is accepted. If hot reload misbehaves when using a non-localhost host, set **`VITE_DEV_PUBLIC_HOST`** to that same hostname (no `https://`).
+**LAN / hostname dev:** The default Vite dev server binds to **localhost** only. To reach it from a phone or another machine on the LAN, run **`npm run dev:lan`** (passes `--host`). When HTTPS is on (often implied by `VITE_PAIRING_ORIGIN` starting with `https://`), open the **https** URL Vite prints (e.g. `https://fiwe-gsg3:3000`), not `http://`. Add every hostname and LAN IP you use to **`VITE_DEV_SSL_DOMAINS`** so the dev certificate is accepted. If hot reload misbehaves when using a non-localhost host, set **`VITE_DEV_PUBLIC_HOST`** to that same hostname (no `https://`).
 
 ### Desktop (Tauri) locally
 
 Needs the same `VITE_*` values as web; `VITE_PAIRING_ORIGIN` must point at wherever the **web** app is reachable for QR pairing (often the same as your `npm run dev` web URL).
 
-The desktop Vite server **listens on all interfaces** (not only `localhost`), so you can open **`http://fiwe-gsg3:1420`** in a browser on your LAN for quick checks. If hot reload disconnects when using a hostname, set **`VITE_DEV_PUBLIC_HOST`** to that hostname in root `.env.local` (same idea as the web app on port 3000).
+The desktop Vite server binds to **localhost** by default. For LAN checks (e.g. **`http://fiwe-gsg3:1420`**), run **`npm run dev:desktop:lan`**. If hot reload disconnects when using a hostname, set **`VITE_DEV_PUBLIC_HOST`** to that hostname in root `.env.local` (same idea as the web app on port 3000).
 
 ```bash
 # Terminal 1 — Vite dev server on 1420 (used by the webview)

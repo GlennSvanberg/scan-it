@@ -9,9 +9,12 @@
   ],
   "scripts": {
     "dev": "npx convex dev --once && concurrently -r \"npm run dev -w @scan-it/web\" \"npm run dev:convex\"",
+    "dev:lan": "npx convex dev --once && concurrently -r \"npm run dev:lan -w @scan-it/web\" \"npm run dev:convex\"",
     "dev:web": "npm run dev -w @scan-it/web",
+    "dev:web:lan": "npm run dev:lan -w @scan-it/web",
     "dev:convex": "npx convex dev",
     "dev:desktop": "npm run dev -w @scan-it/desktop",
+    "dev:desktop:lan": "npm run dev:lan -w @scan-it/desktop",
     "dev:ts": "tsc -b -w",
     "build": "npm run build -w @scan-it/web",
     "build:web": "npm run build -w @scan-it/web",
