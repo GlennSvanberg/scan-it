@@ -74,9 +74,9 @@ export default defineConfig(({ mode }) => {
     server: {
       port: 1420,
       strictPort: true,
-      // Without this, Vite binds to localhost only and hostnames like fiwe-gsg3:1420 never connect.
+      // Default bind is localhost. Use `npm run dev:lan` (`vite --host`) for LAN hostnames.
       // When Tauri CLI sets TAURI_DEV_HOST (some external-device flows), keep that bind address.
-      host: tauriDevHost || true,
+      ...(tauriDevHost ? { host: tauriDevHost } : {}),
       allowedHosts: true,
       ...(tauriDevHost
         ? {

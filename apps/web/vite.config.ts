@@ -55,8 +55,7 @@ export default defineConfig(({ mode }) => {
     },
     server: {
       port: 3000,
-      // Listen on all interfaces so LAN / mDNS hostnames (e.g. fiwe-gsg3) work.
-      host: '0.0.0.0',
+      // Default bind is localhost. Use `npm run dev:lan` (`vite --host`) for LAN / mDNS.
       strictPort: true,
       allowedHosts: true,
       cors: {
